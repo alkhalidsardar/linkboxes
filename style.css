@@ -1,0 +1,128 @@
+/* Page-level layout and background */
+body {
+  background: linear-gradient(135deg, #ffffff 0%, #f3f5f8 55%, #e9edf3 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 3D scene frame and camera depth */
+.loader {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  perspective: 1000px;
+}
+
+/* 2x2 cube grid tilted for an isometric-style view */
+.cubes {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-style: preserve-3d;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+  place-items: center;
+  transform: rotateY(45deg) rotateZ(45deg);
+}
+
+/* Individual cube size and shared spin animation */
+.cube {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: cubeSpinYX 5s cubic-bezier(.66,.14,.56,.75) infinite;
+}
+
+/* Spin sequence: full Y turn first, then full X turn */
+@keyframes cubeSpinYX {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  25% {
+    transform: rotateX(0deg) rotateY(180deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(0deg) rotateY(360deg) rotateZ(0deg);
+  }
+  75% {
+    transform: rotateX(180deg) rotateY(360deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(0deg);
+  }
+}
+
+/* Shared styling for all six faces on each cube */
+.side {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, #3a3a3a, #1f1f1f);
+  opacity: 1;
+  border-radius: 0;
+  box-shadow: 0 2px 8px #0003;
+  border: 1px solid #6f737a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5em;
+  pointer-events: none; /* disables all sides except front/back */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  outline: 1px solid #5f636a; /* keeps face edges crisp against light background */
+  transition: background 0.2s ease, border-color 0.2s ease, outline-color 0.2s ease;
+}
+
+/* Only front/back faces should receive pointer events for links */
+.front, .back {
+  pointer-events: all; /* makes only these clickable */
+}
+
+/* Hover feedback for clickable faces */
+.front:hover,
+.back:hover {
+  background: #fff;
+  border-color: #000;
+  outline-color: #000;
+}
+
+/* Place each face around the cube center */
+.front { transform: translateZ(40px); }
+.back  { transform: rotateY(180deg) translateZ(40px); }
+.right  { transform: rotateY(90deg) translateZ(40px); }
+.left   { transform: rotateY(-90deg) translateZ(40px); }
+.top    { transform: rotateX(90deg) translateZ(40px); }
+.bottom { transform: rotateX(-90deg) translateZ(40px); }
+
+/* Full-face anchor keeps icon centered and clickable */
+.side a {
+  color: #fff;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1em;
+  transition: color 0.15s;
+  transform: translateZ(1px);
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+
+/* Minor icon tweaks for cleaner rendering while rotating */
+.side i {
+  transform: translateZ(1px);
+  line-height: 1;
+}
+
+/* Icon hover style pairs with white face hover */
+.side a:hover {
+  color: #000;
+  transform: translateZ(1px) scale(1.2) rotate(-5deg);
+}
